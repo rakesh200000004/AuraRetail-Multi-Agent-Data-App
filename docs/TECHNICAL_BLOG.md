@@ -82,6 +82,10 @@ These checks are useful because cross-project failures often arise from mismatch
 
 The audit is a local workspace inspection. It does not deploy infrastructure or modify cloud state.
 
+![Six Drift Sentinel checks covering project identity, Knowledge Catalog links, Iceberg SQL, AlloyDB and MCP parity, tool isolation, and IAM conditions](images/drift-sentinel-checks.svg)
+
+*Figure 2. The Drift Sentinel's six static contract checks. These inspect local workspace files; they do not prove live cloud health.*
+
 ## Decision precedence matters
 
 The engine applies a defined order rather than treating each rule as an independent score. The documented precedence is:
@@ -93,6 +97,10 @@ The engine applies a defined order rather than treating each rule as an independ
 5. `APPROVE_REROUTE` — the remaining eligible cases; this is an advisory recommendation only.
 
 This order makes the system's behavior inspectable. For example, a cart that is no longer open should not be reconsidered for a new rescue, and a healthy financial calculation does not override a critically disrupted fallback hub.
+
+![AuraRetail decision precedence flow showing the five ordered checks and advisory outcomes](images/decision-precedence.svg)
+
+*Figure 3. The decision engine applies these checks in order. Approval is an advisory outcome, not an automated checkout action.*
 
 The exact formulas and precedence are documented in the repository's [scoring methodology](../.agents/skills/auraretail-drift-finops-guard/references/scoring_methodology.md).
 
@@ -117,6 +125,10 @@ For the 10 approved proposals, the supplied report records:
 | **Net rescue benefit** | **+$5,894.18** |
 
 The supplied evidence also reports **$18,305.15** in total margin-adjusted EVaR. These figures describe the deterministic synthetic benchmark and its configured assumptions. They are not realized savings, production forecasts, or guarantees of future performance.
+
+![Bar chart of seeded 40-cart decision outcomes and approved-proposal financial totals](images/benchmark-40-cart.svg)
+
+*Figure 4. Historical synthetic benchmark outcomes and the approved proposals' gross margin, reroute cost, and net benefit. Values are from the supplied evidence, not live operational telemetry.*
 
 Two representative cases illustrate the safeguards:
 
