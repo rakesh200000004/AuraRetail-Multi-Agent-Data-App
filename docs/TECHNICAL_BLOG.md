@@ -7,6 +7,8 @@
 
 > **In brief:** AuraRetail connects retail analytics, semantic governance, a BigLake Apache Iceberg lakehouse, AlloyDB for PostgreSQL 18, and a Google ADK + MCP Toolbox application. This extension adds a deterministic decision-support layer that evaluates the economics of a proposed checkout rescue, checks the proposed fallback hub for disruption, and audits integration contracts across the five-project workspace. In the supplied seeded 40-cart evidence, 10 proposals met the approval rules with **+$5,894.18** in aggregate net rescue benefit, while **16** proposed reroutes were blocked because their fallback hubs were disrupted. These are synthetic benchmark results—not live customer or carrier outcomes.
 
+<!-- MEDIUM EDITORIAL INSERTION: Upload the supplied AuraRetail dashboard screenshot here, directly after this introduction. Suggested image alt text: "AuraRetail dashboard showing VIP checkout risk metrics, regional exposure chart, order table, unified Google Cloud stack and AI operations copilot." Suggested caption: "The AuraRetail application brings VIP checkout risk, regional exposure, supply-chain bottlenecks and AI-assisted investigation into one workspace. This screenshot illustrates the application interface; it is not the 40-cart benchmark evidence." -->
+
 ---
 
 ## The problem: a connected stack can still make a bad decision
@@ -32,6 +34,10 @@ The SkillVille Season 17 AuraRetail foundation connects five layers:
 5. **Google ADK and MCP Toolbox:** a multi-agent application exposes governed data tools through an authenticated Cloud Run command center.
 
 The original extension lives in [AuraRetail-Multi-Agent-Data-App](https://github.com/rakesh200000004/AuraRetail-Multi-Agent-Data-App). Its architecture diagram is available in the repository as [SVG](images/extension_architecture.svg) and [PNG](images/extension_architecture.png).
+
+![AuraRetail architecture: five foundation projects feeding the margin-aware disruption guard, cross-layer Drift Sentinel and read-only explainability copilot](images/extension_architecture.svg)
+
+*Figure 1. The five-project AuraRetail foundation and the additive, read-only margin/disruption and drift-validation extension.*
 
 The important design choice is separation of responsibilities: the foundation provides data and application capabilities; the extension evaluates decision quality and checks integration assumptions.
 
