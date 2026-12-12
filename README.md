@@ -10,7 +10,8 @@
 
 **Repository:** [rakesh200000004/AuraRetail-Multi-Agent-Data-App](https://github.com/rakesh200000004/AuraRetail-Multi-Agent-Data-App)  
 **Agent Skill:** [auraretail-drift-finops-guard/SKILL.md](.agents/skills/auraretail-drift-finops-guard/SKILL.md) · [Scoring methodology](.agents/skills/auraretail-drift-finops-guard/references/scoring_methodology.md)  
-**Technical article:** [docs/TECHNICAL_BLOG.md](docs/TECHNICAL_BLOG.md) *(draft; not yet published on Medium)*
+**Published Medium article:** [Building Safer Agentic Retail Systems: AuraRetail’s Margin-Aware Disruption Guard](https://medium.com/@rakeshcsegc/building-safer-agentic-retail-systems-auraretails-margin-aware-disruption-guard-b4fa35d7fc1e)  
+**Technical article source:** [docs/TECHNICAL_BLOG.md](docs/TECHNICAL_BLOG.md)
 
 ![AuraRetail Extension Architecture](docs/images/extension_architecture.svg)
 
