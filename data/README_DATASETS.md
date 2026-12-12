@@ -45,6 +45,6 @@ These two datasets extend the AuraRetail five-project architecture (`Project01`â
 
 ## Known Data Quality Properties & Limitations
 - Synthetic time windows span a 2.5-hour peak checkout simulation (`2026-11-15T12:00Z..14:30Z`) aligned to Project 4's `anchor_ts = 2026-11-15T14:30:00`.
-- `WH-APAC-TYO` is deliberately seeded at `CRITICAL_DISRUPTION` (`0.615` at `14:30Z`) while serving as `WH-APAC-SIN`'s fallback hub so fallback congestion blocking can be demonstrated and regression-tested cleanly without hiding edge cases.
+- `WH-APAC-TYO` is deliberately seeded at `CRITICAL_DISRUPTION` (`0.663` at `14:30Z`) while serving as `WH-APAC-SIN`'s fallback hub so fallback congestion blocking can be demonstrated and regression-tested cleanly without hiding edge cases.
 - Margin percentages are fixed category priors rather than live ERP SKU-level COGS; production rollouts should substitute per-SKU net invoice costs.
 
