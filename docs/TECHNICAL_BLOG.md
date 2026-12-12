@@ -39,7 +39,7 @@ The original extension lives in [AuraRetail-Multi-Agent-Data-App](https://github
 
 ![AuraRetail architecture: five foundation projects feeding the margin-aware disruption guard, cross-layer Drift Sentinel and read-only explainability copilot](images/extension_architecture.svg)
 
-*Figure 1. The five-project AuraRetail foundation and the additive, read-only margin/disruption and drift-validation extension.*
+*Figure 2. The five-project AuraRetail foundation and the additive, read-only margin/disruption and drift-validation extension.*
 
 The important design choice is separation of responsibilities: the foundation provides data and application capabilities; the extension evaluates decision quality and checks integration assumptions.
 
@@ -86,7 +86,7 @@ The audit is a local workspace inspection. It does not deploy infrastructure or 
 
 ![Six Drift Sentinel checks covering project identity, Knowledge Catalog links, Iceberg SQL, AlloyDB and MCP parity, tool isolation, and IAM conditions](images/drift-sentinel-checks.svg)
 
-*Figure 2. The Drift Sentinel's six static contract checks. These inspect local workspace files; they do not prove live cloud health.*
+*Figure 3. The Drift Sentinel's six static contract checks. These inspect local workspace files; they do not prove live cloud health.*
 
 ## Decision precedence matters
 
@@ -102,7 +102,7 @@ This order makes the system's behavior inspectable. For example, a cart that is 
 
 ![AuraRetail decision precedence flow showing the five ordered checks and advisory outcomes](images/decision-precedence.svg)
 
-*Figure 3. The decision engine applies these checks in order. Approval is an advisory outcome, not an automated checkout action.*
+*Figure 4. The decision engine applies these checks in order. Approval is an advisory outcome, not an automated checkout action.*
 
 The exact formulas and precedence are documented in the repository's [scoring methodology](../.agents/skills/auraretail-drift-finops-guard/references/scoring_methodology.md).
 
@@ -130,7 +130,7 @@ The supplied evidence also reports **$18,305.15** in total margin-adjusted EVaR.
 
 ![Bar chart of seeded 40-cart decision outcomes and approved-proposal financial totals](images/benchmark-40-cart.svg)
 
-*Figure 4. Historical synthetic benchmark outcomes and the approved proposals' gross margin, reroute cost, and net benefit. Values are from the supplied evidence, not live operational telemetry.*
+*Figure 5. Historical synthetic benchmark outcomes and the approved proposals' gross margin, reroute cost, and net benefit. Values are from the supplied evidence, not live operational telemetry.*
 
 Two representative cases illustrate the safeguards:
 
