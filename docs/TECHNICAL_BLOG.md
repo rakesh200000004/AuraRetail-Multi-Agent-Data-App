@@ -6,7 +6,7 @@
 **Target Cloud Project:** `gdp-event-nbamwt` (BigQuery + Knowledge Catalog + BigLake Apache Iceberg + AlloyDB for PostgreSQL 18 + Google ADK & MCP Toolbox on Cloud Run)
 **Suggested Medium Tags:** `Google Cloud`, `AI Agents`, `Data Engineering`, `AlloyDB`, `Multi-Agent Systems`
 
-> **Executive Summary:** Building reliable agentic data applications requires more than connecting an LLM to a database. Across five integrated layers on Google Cloud (`gdp-event-nbamwt`) and an original safety extension (`SkillVille-Original-Extension`), AuraRetail pairs zero-copy BigQuery/Iceberg analytics and sub-millisecond AlloyDB PostgreSQL 18 operational views with two deterministic guardrails: a **FinOps Margin & External Hub Disruption Engine** (`40` checkout carts evaluated offline; **`+$5,894.18`** approved net rescue benefit across `10` VIP interventions while blocking `16` unsafe fallback reroutes) and a **Cross-Layer Drift Sentinel** (**`6/6`** contract checks and **`11/11`** automated tests passing). Live Projects 1–5 run on Google Cloud (active Cloud Run revision `auraretail-command-center-00003-mpf`; historical baseline `00002-swj` preserved), while the extension evaluation operates deterministically offline using non-PII `CC0-1.0` datasets and keeps operational cart mutations safely gated.
+> **Executive Summary:** Building reliable agentic data applications requires more than connecting an LLM to a database. Across five integrated layers on Google Cloud (`gdp-event-nbamwt`) and an original safety extension (`AuraRetail-Multi-Agent-Data-App`), AuraRetail pairs zero-copy BigQuery/Iceberg analytics and sub-millisecond AlloyDB PostgreSQL 18 operational views with two deterministic guardrails: a **FinOps Margin & External Hub Disruption Engine** (`40` checkout carts evaluated offline; **`+$5,894.18`** approved net rescue benefit across `10` VIP interventions while blocking `16` unsafe fallback reroutes) and a **Cross-Layer Drift Sentinel** (the supplied historical evidence records **`6/6`** contract checks and **`11/11`** full-workspace tests; a later isolated archive review independently passed **`7/7`** tests). Live Projects 1–5 run on Google Cloud (active Cloud Run revision `auraretail-command-center-00003-mpf`; historical baseline `00002-swj` preserved), while the extension evaluation operates deterministically offline using non-PII `CC0-1.0` datasets and keeps operational cart mutations safely gated.
 
 ---
 
@@ -40,7 +40,7 @@ At a high level:
 - **Analytical & Semantic Grounding (`Projects 1–2`):** BigQuery aggregates customer churn and regional net revenue (`rev_adj_flg = 'N' AND net_amount_usd > 0`), while Knowledge Catalog publishes structured Open Knowledge Format (OKF v0.3) Context Sets and automated DataQuality/DataProfile metadata.
 - **Borderless Lakehouse (`Project 3`):** Managed Spark (`v2.3`) materializes Apache Iceberg tables on Google Cloud Storage via the BigLake REST Catalog, enabling schema evolution (`schema-id: 1`) and GoogleSQL time-travel auditing.
 - **Operational + Lakehouse Convergence (`Project 4`):** AlloyDB for PostgreSQL 18 (Private-IP-only; address withheld from public documentation) converges live checkout tables with `bigquery_fdw`, `alloydb_sync`, and Columnar-Engine-accelerated `USING iceberg` foreign/direct tables into `public.v_live_vip_checkout_guard`.
-- **Multi-Agent App (`Project 5`) & Extension Guard (`SkillVille-Original-Extension`):** MCP Toolbox `v1.19.0` serves `4` sources and `12` tools to `4` Google ADK subagents behind an authenticated Streamlit Command Center on Cloud Run, while the extension supplies deterministic margin math, fallback hub gating, and cross-layer drift checks.
+- **Multi-Agent App (`Project 5`) & Extension Guard (`AuraRetail-Multi-Agent-Data-App`):** MCP Toolbox `v1.19.0` serves `4` sources and `12` tools to `4` Google ADK subagents behind an authenticated Streamlit Command Center on Cloud Run, while the extension supplies deterministic margin math, fallback hub gating, and cross-layer drift checks.
 
 ---
 
@@ -120,7 +120,7 @@ In our recent UI engineering pass (`app/command_center.py`, revision `00003-mpf`
 
 ## 8. Building the AuraRetail Drift-FinOps Guard Skill
 
-To package these operational safeguards into a reusable engineering workflow, we built `SkillVille-Original-Extension` alongside a custom Agent Skill at `.agents/skills/auraretail-drift-finops-guard/SKILL.md` (`[GITHUB_SKILL_URL]`).
+To package these operational safeguards into a reusable engineering workflow, we built `SkillVille-Original-Extension` alongside a custom Agent Skill at `.agents/skills/auraretail-drift-finops-guard/SKILL.md`.
 
 ### Why This Extension Exists
 1. **Two New Synthetic Datasets (`CC0-1.0`, zero PII):**
@@ -196,16 +196,16 @@ AuraRetail demonstrates how five specialized Google Cloud engines — BigQuery, 
 
 ## 14. Explore the Project
 
-*(Public repository and Agent Skill links will be updated once pushed to GitHub by the project owner.)*
+- **Public GitHub Repository:** https://github.com/rakesh200000004/AuraRetail-Multi-Agent-Data-App
+- **Reusable Agent Skill:** [Open SKILL.md](https://github.com/rakesh200000004/AuraRetail-Multi-Agent-Data-App/blob/main/.agents/skills/auraretail-drift-finops-guard/SKILL.md) (source path: `.agents/skills/auraretail-drift-finops-guard/SKILL.md`)
 
-- **Public GitHub Repository:** `[GITHUB_REPO_URL]`
-- **Reusable Agent Skill (`SKILL.md`):** `[GITHUB_SKILL_URL]` (local path: `.agents/skills/auraretail-drift-finops-guard/SKILL.md`)
+*This article is a publication draft. It has not yet been published on Medium.*
 
 ### Reproduce Locally (`0` Cloud Cost, Zero Writes)
 
 ```powershell
-git clone <GITHUB_REPO_URL>
-cd SkillVille-Original-Extension
+git clone https://github.com/rakesh200000004/AuraRetail-Multi-Agent-Data-App.git
+cd AuraRetail-Multi-Agent-Data-App
 python -m pip install -r requirements.txt
 
 python data/generate_extension_datasets.py --output-dir data --seed 2026
