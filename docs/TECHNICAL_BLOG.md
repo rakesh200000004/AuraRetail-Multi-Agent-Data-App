@@ -120,7 +120,7 @@ In our recent UI engineering pass (`app/command_center.py`, revision `00003-mpf`
 
 ## 8. Building the AuraRetail Drift-FinOps Guard Skill
 
-To package these operational safeguards into a reusable engineering workflow, we built `SkillVille-Original-Extension` alongside a custom Agent Skill at `.agents/skills/auraretail-drift-finops-guard/SKILL.md`.
+To package these operational safeguards into a reusable engineering workflow, we built `AuraRetail-Multi-Agent-Data-App` alongside a custom Agent Skill at `.agents/skills/auraretail-drift-finops-guard/SKILL.md`.
 
 ### Why This Extension Exists
 1. **Two New Synthetic Datasets (`CC0-1.0`, zero PII):**
@@ -156,7 +156,7 @@ All extension evaluations ran deterministically offline across Project 4's `40`-
 
 ### Test & Validator Matrix
 - **Base Project 1–5 Validators (`validate_project.py`):** **PASS** across all `5` repositories (`0` secret/PII hits).
-- **Extension Automated Suite (`unittest`):** The supplied full-workspace evidence records **`11/11` `OK`**, including a Cloud Run authentication fault-injection test. In an archive-only rerun during this review, **`7/7` independent tests passed**; the remaining integration tests require sibling Project 1–5 files not included in this ZIP.
+- **Extension Automated Suite (`unittest`):** The supplied full-workspace evidence records **`11/11` `OK`**, including a Cloud Run authentication fault-injection test. In an archive-only rerun during this review, **`7/7` independent tests passed**; the remaining integration tests require sibling Project 1–5 files not included in this repository.
 - **Cross-Layer Drift Sentinel (`run_extension_demo.py`):** The supplied final evidence records **`6/6` checks `PASS`**. A fresh full demo could not be rerun from this archive alone because its Project 4 parent-workspace generator is not included.
 - **UI Verification (`AppTest` + Headless Chromium CDP):** **`0` exceptions / `0` console errors** across `1440px`, `768px`, and `390px` viewports.
 
