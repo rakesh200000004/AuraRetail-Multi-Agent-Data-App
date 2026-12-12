@@ -6,9 +6,9 @@
 
 An original **SkillVille Season 17** engineering extension built on top of the five official AuraRetail multi-engine data and AI repositories (`Project01`–`Project05`) targeting Google Cloud project `gdp-event-nbamwt`.
 
-- **Proposed Public Repository URL:** `[GITHUB_REPO_URL]` *(awaiting owner creation/push on `https://github.com/rakesh200000004`)*
-- **Agent Skill:** [`.agents/skills/auraretail-drift-finops-guard/SKILL.md`](.agents/skills/auraretail-drift-finops-guard/SKILL.md) (`[GITHUB_SKILL_URL]`)
-- **Medium Technical Article Draft:** [`docs/TECHNICAL_BLOG.md`](docs/TECHNICAL_BLOG.md) (`[MEDIUM_ARTICLE_URL]`)
+- **Public GitHub Repository:** https://github.com/rakesh200000004/AuraRetail-Multi-Agent-Data-App
+- **Reusable Agent Skill:** [`.agents/skills/auraretail-drift-finops-guard/SKILL.md`](.agents/skills/auraretail-drift-finops-guard/SKILL.md) ([open the Skill on GitHub](https://github.com/rakesh200000004/AuraRetail-Multi-Agent-Data-App/blob/main/.agents/skills/auraretail-drift-finops-guard/SKILL.md))
+- **Technical Article:** [Read the article draft](docs/TECHNICAL_BLOG.md) *(not yet published on Medium)*
 
 ---
 
@@ -86,15 +86,14 @@ Full architectural breakdown and Mermaid flow: [`docs/ARCHITECTURE.md`](docs/ARC
 ### Setup & Safe Configuration
 
 ```powershell
-# Clone repository (placeholder until public GitHub push)
-git clone <GITHUB_REPO_URL>
-cd SkillVille-Original-Extension
+# Clone the public repository
+git clone https://github.com/rakesh200000004/AuraRetail-Multi-Agent-Data-App.git
+cd AuraRetail-Multi-Agent-Data-App
 
 python -m pip install -r requirements.txt
 
-# Optional: inspect safe template variables (never commit real .env files)
-Copy-Item .env.example .env
-# Edit .env with your own YOUR_PROJECT_ID / settings if customizing thresholds
+# No .env file or cloud credentials are required for the offline demo.
+# Keep any local credentials or private configuration out of Git.
 ```
 
 ### Run Extension Demo & Tests
@@ -111,7 +110,7 @@ python scripts/run_extension_demo.py
 python -m unittest discover -s tests -v
 ```
 
-**Reproducibility note:** This extension ZIP does not contain the sibling `Project01`–`Project05` workspaces. In this review, 7 independent tests passed; the complete suite and 40-cart integration demo could not be rerun because required Project 4 files (including `Project04-AlloyDB-Lakehouse/data/generate_storefront_ops_data.py` and `infra/02_create_alloydb_cluster.sh`) are outside the uploaded archive. The supplied evidence records an earlier full-workspace run of 11/11 tests and the 40-cart results; those are historical evidence, not a fresh rerun from this ZIP alone.
+**Reproducibility note:** This repository does not contain the sibling `Project01`–`Project05` workspaces. In the release-package review, 7 independent archive-only tests passed; the complete suite and 40-cart integration demo could not be rerun because required Project 4 files (including `Project04-AlloyDB-Lakehouse/data/generate_storefront_ops_data.py` and `infra/02_create_alloydb_cluster.sh`) are outside the uploaded archive. The supplied evidence records an earlier full-workspace run of 11/11 tests and the 40-cart results; these are historical results, not a fresh rerun from this repository alone.
 
 ---
 
