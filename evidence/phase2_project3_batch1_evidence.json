@@ -1,0 +1,28 @@
+{
+  "phase": "Phase 2 — Project 3 Spark Batch 1",
+  "batch_id": "auraretail-p3-ingest-20261212-174705",
+  "batch_uuid": "20424f15-e311-492f-a356-54f351a97ae4",
+  "operation": "projects/gdp-event-nbamwt/regions/us-central1/operations/14652269-8744-3a4a-beb0-2e5bbf974408",
+  "create_time_utc": "2026-12-12T12:17:11.612467Z",
+  "status": "SUCCEEDED",
+  "iceberg_tables_v1": {
+    "warehouse_inventory": {
+      "rows": 48,
+      "snapshot_id": "144356392769030125",
+      "committed_at_utc": "2026-12-12 12:19:01.339000",
+      "op": "append"
+    },
+    "partner_shipments": {
+      "rows": 30000,
+      "snapshot_id": "3453995808439453468",
+      "committed_at_utc": "2026-12-12 12:19:13.155000",
+      "op": "append"
+    },
+    "carrier_sla_metrics": {
+      "rows": 16,
+      "snapshot_id": "4000626122125129850",
+      "committed_at_utc": "2026-12-12 12:19:16.867000",
+      "op": "append"
+    }
+  }
+}

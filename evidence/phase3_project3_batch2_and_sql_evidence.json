@@ -1,0 +1,36 @@
+{
+  "phase": "Phase 3 — Project 3 Batch 2, Schema Evolution & BigQuery SQL",
+  "batch_2": {
+    "batch_id": "auraretail-p3-evolve-20261212-175058",
+    "batch_uuid": "8a6790a5-ac17-42a7-bd5c-17b6fddd9a6c",
+    "operation": "projects/gdp-event-nbamwt/regions/us-central1/operations/f7318e34-e29f-3144-b4bf-d9f3c1ce26a1",
+    "create_time_utc": "2026-12-12T12:21:02.828381Z",
+    "status": "SUCCEEDED",
+    "before_fix_sla_breaches": 4803,
+    "after_fix_sla_breaches": 4220,
+    "fixed_shipments": 583
+  },
+  "partner_shipments_snapshots": [
+    {"version": "v1", "snapshot_id": "3453995808439453468", "committed_at_utc": "2026-12-12 12:19:13.155000", "op": "append"},
+    {"version": "v2", "snapshot_id": "6455285941213546596", "committed_at_utc": "2026-12-12 12:22:52.829000", "op": "overwrite"},
+    {"version": "v3", "snapshot_id": "9221991824637169420", "committed_at_utc": "2026-12-12 12:23:08.142000", "op": "overwrite"}
+  ],
+  "schema_evolution_verified": {
+    "schema_id": 1,
+    "added_columns": ["priority_reroute_eligible (boolean)", "restock_eta_days (int)"]
+  },
+  "bq_time_travel_audit": {
+    "v1_timestamp_used": "2026-12-12 12:19:14+00:00",
+    "car_skyline_v1_breached": 360,
+    "car_skyline_current_breached": 233,
+    "car_skyline_delta_orders": -127,
+    "car_skyline_delta_usd": -33965.97
+  },
+  "bq_view_created": "gdp-event-nbamwt.auraretail_ds.v_vip_fulfillment_risk",
+  "v_vip_fulfillment_risk_tiers": [
+    {"tier": "HEALTHY", "vip_order_count": 5175, "affected_vip_customers": 900, "net_revenue_usd": 1359910.74},
+    {"tier": "ELEVATED_SLA_MONITOR", "vip_order_count": 725, "affected_vip_customers": 399, "net_revenue_usd": 166729.26},
+    {"tier": "CRITICAL_REROUTE_AND_RESTOCK", "vip_order_count": 133, "affected_vip_customers": 117, "net_revenue_usd": 66169.39},
+    {"tier": "HIGH_CHURN_SLA_RECOVERY", "vip_order_count": 27, "affected_vip_customers": 23, "net_revenue_usd": 5334.97}
+  ]
+}

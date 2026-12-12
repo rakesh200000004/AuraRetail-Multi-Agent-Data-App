@@ -1,0 +1,25 @@
+region,product_category,gross_margin_pct,hub_switch_cost_usd,carrier_upgrade_cost_usd,breakeven_order_usd,policy_ref
+North America,Electronics,0.217,58.0,22.0,368.66,FIN-POL-2026-04
+North America,Apparel,0.54,24.0,11.0,64.81,FIN-POL-2026-04
+North America,Home_Living,0.421,46.0,19.0,154.39,FIN-POL-2026-04
+North America,Beauty,0.682,16.0,9.0,36.66,FIN-POL-2026-04
+North America,Footwear,0.456,28.0,12.0,87.72,FIN-POL-2026-04
+North America,Accessories,0.603,18.0,8.0,43.12,FIN-POL-2026-04
+Europe,Electronics,0.246,68.44,25.96,383.74,FIN-POL-2026-04
+Europe,Apparel,0.543,28.32,12.98,76.06,FIN-POL-2026-04
+Europe,Home_Living,0.437,54.28,22.42,175.51,FIN-POL-2026-04
+Europe,Beauty,0.663,18.88,10.62,44.49,FIN-POL-2026-04
+Europe,Footwear,0.494,33.04,14.16,95.55,FIN-POL-2026-04
+Europe,Accessories,0.636,21.24,9.44,48.24,FIN-POL-2026-04
+APAC,Electronics,0.255,71.92,27.28,389.02,FIN-POL-2026-04
+APAC,Apparel,0.545,29.76,13.64,79.63,FIN-POL-2026-04
+APAC,Home_Living,0.404,57.04,23.56,199.5,FIN-POL-2026-04
+APAC,Beauty,0.667,19.84,11.16,46.48,FIN-POL-2026-04
+APAC,Footwear,0.457,34.72,14.88,108.53,FIN-POL-2026-04
+APAC,Accessories,0.639,22.32,9.92,50.45,FIN-POL-2026-04
+LATAM,Electronics,0.237,76.56,29.04,445.57,FIN-POL-2026-04
+LATAM,Apparel,0.559,31.68,14.52,82.65,FIN-POL-2026-04
+LATAM,Home_Living,0.431,60.72,25.08,199.07,FIN-POL-2026-04
+LATAM,Beauty,0.671,21.12,11.88,49.18,FIN-POL-2026-04
+LATAM,Footwear,0.463,36.96,15.84,114.04,FIN-POL-2026-04
+LATAM,Accessories,0.605,23.76,10.56,56.73,FIN-POL-2026-04

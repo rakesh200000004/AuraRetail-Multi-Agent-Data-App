@@ -1,0 +1,137 @@
+[
+  {
+    "check_id": "P1_VALIDATE",
+    "scope": "Project 1 (BigQuery & DSA)",
+    "category": "LOCAL_VALIDATION",
+    "status": "PASS",
+    "exit_code": 0,
+    "observed_summary": "ALL PROJECT 1 VALIDATION CHECKS PASSED!",
+    "verified_at_utc": "2026-12-12T12:50:28.366129+00:00"
+  },
+  {
+    "check_id": "P2_VALIDATE",
+    "scope": "Project 2 (Knowledge Catalog)",
+    "category": "LOCAL_VALIDATION",
+    "status": "PASS",
+    "exit_code": 0,
+    "observed_summary": "ALL PROJECT 2 VALIDATION CHECKS PASSED!",
+    "verified_at_utc": "2026-12-12T12:50:28.366129+00:00"
+  },
+  {
+    "check_id": "P3_VALIDATE",
+    "scope": "Project 3 (Borderless Lakehouse)",
+    "category": "LOCAL_VALIDATION",
+    "status": "PASS",
+    "exit_code": 0,
+    "observed_summary": "ALL PROJECT 3 VALIDATION CHECKS PASSED!",
+    "verified_at_utc": "2026-12-12T12:50:28.366129+00:00"
+  },
+  {
+    "check_id": "P4_VALIDATE",
+    "scope": "Project 4 (AlloyDB Lakehouse)",
+    "category": "LOCAL_VALIDATION",
+    "status": "PASS",
+    "exit_code": 0,
+    "observed_summary": "ALL PROJECT 4 VALIDATION CHECKS PASSED!",
+    "verified_at_utc": "2026-12-12T12:50:28.366129+00:00"
+  },
+  {
+    "check_id": "P5_VALIDATE",
+    "scope": "Project 5 (Multi-Agent ADK/MCP)",
+    "category": "LOCAL_VALIDATION",
+    "status": "PASS",
+    "exit_code": 0,
+    "observed_summary": "ALL PROJECT 5 VALIDATION CHECKS PASSED!",
+    "verified_at_utc": "2026-12-12T12:50:28.366129+00:00"
+  },
+  {
+    "check_id": "EXT_UNITTEST",
+    "scope": "Original Extension (Unit & Drift Tests)",
+    "category": "EXTENSION_VALIDATION",
+    "status": "PASS",
+    "exit_code": 0,
+    "observed_summary": "OK",
+    "verified_at_utc": "2026-12-12T12:50:28.366129+00:00"
+  },
+  {
+    "check_id": "P2_KCMD_DRYRUN",
+    "scope": "Project 2 (Post-Publish Dry-Run)",
+    "category": "CLOUD_READONLY_DRYRUN",
+    "status": "PASS",
+    "exit_code": 0,
+    "observed_summary": "0 change(s): 0 create, 0 update, 0 delete, 13 unchanged. Nothing sent (dry run).",
+    "verified_at_utc": "2026-12-12T12:50:28.366129+00:00"
+  },
+  {
+    "check_id": "P1_BQ_VIEWS_LIVE",
+    "scope": "Project 1 (BigQuery auraretail_ds)",
+    "category": "CLOUD_DEPLOYED_AND_VERIFIED",
+    "status": "PASS",
+    "exit_code": 0,
+    "observed_summary": "v_customer_churn_features=5000, v_daily_region_revenue=1415",
+    "verified_at_utc": "2026-12-12T12:50:28.366129+00:00"
+  },
+  {
+    "check_id": "P1_BQML_MODELS",
+    "scope": "Project 1 (BQML Training)",
+    "category": "OPTIONAL_NOT_EXECUTED",
+    "status": "OPTIONAL",
+    "exit_code": -1,
+    "observed_summary": "0 models live; SQL dry-run PASS; left optional",
+    "verified_at_utc": "2026-12-12T12:50:28.366129+00:00"
+  },
+  {
+    "check_id": "P2_KC_PUBLISHED",
+    "scope": "Project 2 (auraretail-churn-context)",
+    "category": "CLOUD_DEPLOYED_AND_VERIFIED",
+    "status": "PASS",
+    "exit_code": 0,
+    "observed_summary": "Pushed 4 updates (12:14:43Z), 13 entries, 3 ACTIVE DataScans, roles/dataplex.contentUser bound for operator & auraretail-part5-sa",
+    "verified_at_utc": "2026-12-12T12:50:28.366129+00:00"
+  },
+  {
+    "check_id": "P3_SPARK_AND_SQL",
+    "scope": "Project 3 (Spark Batches 1-2 & BQ Iceberg)",
+    "category": "CLOUD_DEPLOYED_AND_VERIFIED",
+    "status": "PASS",
+    "exit_code": 0,
+    "observed_summary": "Batch 1 (20261212-174705) & Batch 2 (20261212-175058, 583 fixed, schema-id 1), time travel -127 orders / -$33965.97, v_vip_fulfillment_risk live",
+    "verified_at_utc": "2026-12-12T12:50:28.366129+00:00"
+  },
+  {
+    "check_id": "P4_EUC_AND_ALLOYDB",
+    "scope": "Project 4 (EUC Catalog, Sync & Private AlloyDB)",
+    "category": "CLOUD_DEPLOYED_AND_VERIFIED",
+    "status": "PASS",
+    "exit_code": 0,
+    "observed_summary": "auraretail_lakehouse_euc (16 + 5000 rows), BQ snapshots (6060 + 48 rows), Private AlloyDB PG18 READY at [private IP redacted] (no public IP), rotated password",
+    "verified_at_utc": "2026-12-12T12:50:28.366129+00:00"
+  },
+  {
+    "check_id": "P4_ALLOYDB_SQL_SUITE",
+    "scope": "Project 4 (PG18 SQL 01-06 Execution)",
+    "category": "BLOCKED_VPC_ROUTING",
+    "status": "PENDING_VPC_OR_STUDIO",
+    "exit_code": -1,
+    "observed_summary": "SQL 01-06 rendered to sql/rendered/; requires AlloyDB Studio or VPC host to connect to Private IP [private IP redacted]",
+    "verified_at_utc": "2026-12-12T12:50:28.366129+00:00"
+  },
+  {
+    "check_id": "P5_CLOUD_RUN_LIVE",
+    "scope": "Project 5 (Authenticated Cloud Run + Secret Mgr)",
+    "category": "CLOUD_DEPLOYED_AND_VERIFIED",
+    "status": "PASS",
+    "exit_code": 0,
+    "observed_summary": "Revision auraretail-command-center-00002-swj READY; --no-allow-unauthenticated (HTTP 403 unauth, HTTP 200 auth); Direct VPC Egress; Toolbox 4 sources/12 tools/5 groups",
+    "verified_at_utc": "2026-12-12T12:50:28.366129+00:00"
+  },
+  {
+    "check_id": "EXT_CLOUD_OPTIONAL",
+    "scope": "Original Extension (Optional Cloud BQ View)",
+    "category": "OPTIONAL_NOT_EXECUTED",
+    "status": "OPTIONAL",
+    "exit_code": -1,
+    "observed_summary": "Local 40-cart demo, Drift Sentinel (6/6) & tests (11/11) PASS; v_vip_margin_disruption_evar ready when P4/extension BQ tables optional-loaded",
+    "verified_at_utc": "2026-12-12T12:50:28.366129+00:00"
+  }
+]

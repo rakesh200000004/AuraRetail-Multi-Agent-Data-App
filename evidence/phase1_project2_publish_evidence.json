@@ -1,0 +1,19 @@
+{
+  "phase": "Phase 1 — Project 2 Knowledge Catalog",
+  "executed_at_utc": "2026-12-12T12:14:43Z",
+  "context_set": "projects/gdp-event-nbamwt/locations/us/entryGroups/auraretail-churn-context",
+  "kcmd_push_summary": "Pushed 4/4 change(s) to auraretail-churn-context (0 create, 4 update, 0 delete, 9 unchanged).",
+  "post_push_dry_run": "0 change(s): 0 create, 0 update, 0 delete, 13 unchanged. Nothing sent (dry run).",
+  "updated_entries": {
+    "customers": "2026-12-12T12:14:42.981499Z",
+    "orders": "2026-12-12T12:14:43.134670Z",
+    "support_tickets": "2026-12-12T12:14:43.302735Z",
+    "web_events": "2026-12-12T12:14:43.461643Z"
+  },
+  "iam_bindings_verified": {
+    "etag": "BwZibsP687c=",
+    "roles/dataplex.contentAdmin": ["user:<project-owner-redacted>"],
+    "roles/dataplex.contentUser": ["user:<project-owner-redacted>"]
+  },
+  "pending_iam": "serviceAccount:[runtime service account redacted] requires roles/dataplex.contentUser after SA creation in Project 5"
+}

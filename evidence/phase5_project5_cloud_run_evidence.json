@@ -1,0 +1,20 @@
+{
+  "phase": "Phase 5 — Project 5 Authenticated Cloud Run & Read-Only Verification",
+  "deployed_at_utc": "2026-12-12T12:48:36Z",
+  "service_name": "auraretail-command-center",
+  "region": "us-central1",
+  "latest_ready_revision": "auraretail-command-center-00002-swj",
+  "service_url": "https://auraretail-command-center-826886703600.us-central1.run.app",
+  "runtime_service_account": "[runtime service account redacted]",
+  "secret_manager_secret": "auraretail-alloydb-password",
+  "vpc_egress": "private-ranges-only (network=default, subnet=default)",
+  "alloydb_ip_type": "private",
+  "iam_invokers": ["user:<project-owner-redacted>"],
+  "smoke_tests": {
+    "unauthenticated_get_health": "HTTP 403 Forbidden (blocked cleanly)",
+    "authenticated_get_health": "HTTP 200 OK ('ok')",
+    "authenticated_get_root": "HTTP 200 OK (Streamlit HTML shell served)",
+    "mcp_toolbox_startup": "v1.19.0 ready on 127.0.0.1:5000 (4 sources, 12 tools, 5 groups initialized)"
+  },
+  "pending_upstream_db_tables": "Project 4 SQL 01-06 must be run via AlloyDB Studio or VPC host against [private IP redacted] before live AlloyDB cart queries populate"
+}

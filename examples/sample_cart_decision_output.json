@@ -1,0 +1,80 @@
+{
+  "summary": {
+    "total_carts_evaluated": 40,
+    "decision_counts": {
+      "APPROVE_REROUTE": 10,
+      "BLOCK_FALLBACK_DISRUPTED": 16,
+      "PROCEED_NORMAL": 8,
+      "ESCALATE_LOW_MARGIN": 6
+    },
+    "approved_gross_margin_protected_usd": 6664.58,
+    "approved_reroute_cost_usd": 770.4,
+    "approved_net_rescue_benefit_usd": 5894.18,
+    "blocked_disrupted_fallback_carts": [
+      "CART-2026-0003",
+      "CART-2026-0004",
+      "CART-2026-0008",
+      "CART-2026-0009",
+      "CART-2026-0013",
+      "CART-2026-0014",
+      "CART-2026-0015",
+      "CART-2026-0017",
+      "CART-2026-0020",
+      "CART-2026-0021",
+      "CART-2026-0023",
+      "CART-2026-0027",
+      "CART-2026-0028",
+      "CART-2026-0032",
+      "CART-2026-0037",
+      "CART-2026-0039"
+    ],
+    "total_margin_adjusted_evar_usd": 18305.15
+  },
+  "representative_examples": {
+    "approved_vip_reroute": {
+      "cart_id": "CART-2026-0001",
+      "customer_id": "CUST-000001",
+      "cust_tier_cd": 1,
+      "region": "Europe",
+      "product_category": "Electronics",
+      "cart_total_usd": 3097.16,
+      "cart_status": "CHECKOUT_OPEN",
+      "assigned_warehouse_id": "WH-EU-FRA",
+      "fallback_warehouse_id": "WH-EU-AMS",
+      "assigned_carrier_id": "CAR-EUROFAST",
+      "fallback_carrier_id": "CAR-SKYLINE",
+      "gross_margin_usd": 761.9,
+      "reroute_execution_cost_usd": 94.4,
+      "net_rescue_benefit_usd": 667.5,
+      "assigned_disruption_score": 0.774,
+      "fallback_disruption_score": 0.179,
+      "carrier_penalty_tier": "TIER_1_BREACH_WATCH",
+      "margin_adjusted_evar_usd": 855.08,
+      "decision": "APPROVE_REROUTE",
+      "explanation": "SAFE FOR VIP RESCUE APPROVAL: Enterprise VIP protected margin=$761.90, net benefit=+$667.50 via healthy fallback WH-EU-AMS (score=0.179) and CAR-SKYLINE."
+    },
+    "blocked_disrupted_fallback": {
+      "cart_id": "CART-2026-0003",
+      "customer_id": "CUST-000003",
+      "cust_tier_cd": 1,
+      "region": "APAC",
+      "product_category": "Electronics",
+      "cart_total_usd": 3625.24,
+      "cart_status": "CHECKOUT_OPEN",
+      "assigned_warehouse_id": "WH-APAC-SIN",
+      "fallback_warehouse_id": "WH-APAC-TYO",
+      "assigned_carrier_id": "CAR-APACX",
+      "fallback_carrier_id": "CAR-SKYLINE",
+      "gross_margin_usd": 924.44,
+      "reroute_execution_cost_usd": 99.2,
+      "net_rescue_benefit_usd": 825.24,
+      "assigned_disruption_score": 0.808,
+      "fallback_disruption_score": 0.663,
+      "carrier_penalty_tier": "TIER_1_BREACH_WATCH",
+      "margin_adjusted_evar_usd": 1083.07,
+      "decision": "BLOCK_FALLBACK_DISRUPTED",
+      "explanation": "HOLD REROUTE: Fallback hub WH-APAC-TYO is critically disrupted (score=0.663 >= 0.60: Typhoon Outer Feeder Advisory). Manual ops triage required instead of blind reroute."
+    }
+  },
+  "explainability_agent_mode": "offline_deterministic_verified"
+}

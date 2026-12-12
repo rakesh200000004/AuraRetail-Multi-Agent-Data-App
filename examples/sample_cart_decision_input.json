@@ -1,0 +1,21 @@
+{
+  "cart": {
+    "cart_id": "CART-2026-0001",
+    "customer_id": "CUST-000001",
+    "region": "Europe",
+    "assigned_warehouse_id": "WH-EU-FRA",
+    "fallback_warehouse_id": "WH-EU-AMS",
+    "assigned_carrier_id": "CAR-EUROFAST",
+    "fallback_carrier_id": "CAR-SKYLINE",
+    "product_category": "Electronics",
+    "cart_total_usd": 2480.00,
+    "cart_status": "CHECKOUT_OPEN"
+  },
+  "customer_tier_cd": 1,
+  "carrier_penalty_tier": "TIER_1_BREACH_WATCH",
+  "thresholds": {
+    "min_net_rescue_margin_usd": 25.0,
+    "max_fallback_disruption_score": 0.60
+  }
+}
+

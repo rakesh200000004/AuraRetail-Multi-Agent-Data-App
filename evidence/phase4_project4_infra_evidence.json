@@ -1,0 +1,30 @@
+{
+  "phase": "Phase 4 — Project 4 EUC Iceberg Catalog, BQ Sync Sources & Private-IP AlloyDB PG18",
+  "euc_catalog": {
+    "catalog_id": "auraretail_lakehouse_euc",
+    "credential_mode": "end-user",
+    "namespace": "fulfillment",
+    "tables_seeded": {
+      "carrier_sla_metrics": 16,
+      "historical_vip_fulfillment_log": 5000
+    }
+  },
+  "bq_sync_tables_materialized": {
+    "vip_fulfillment_risk_snapshot": 6060,
+    "warehouse_inventory_snapshot": 48
+  },
+  "alloydb": {
+    "cluster_id": "auraretail-pg18-cluster",
+    "instance_id": "auraretail-pg18-primary",
+    "region": "us-central1",
+    "database_version": "POSTGRES_18",
+    "subscription_type": "STANDARD",
+    "cpu_count": 2,
+    "state": "READY",
+    "private_ip_address": "[private IP redacted]",
+    "public_ip_enabled": false,
+    "cluster_sa": "[AlloyDB service account redacted]",
+    "password_rotated": true
+  },
+  "sql_suite_status": "PENDING_VPC_OR_ALLOYDB_STUDIO_EXECUTION (private IP [private IP redacted] not directly routable from external Windows host without public IP or VPC/Studio session)"
+}

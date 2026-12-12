@@ -1,0 +1,43 @@
+{
+  "total_checks": 6,
+  "passed": 6,
+  "failed": 0,
+  "checks": [
+    {
+      "check_id": "LEGACY_PROJECT_ABSENT",
+      "layer": "Cross-Project",
+      "status": "PASS",
+      "detail": "Zero references to gdp-event-dnx7af across P1-P5."
+    },
+    {
+      "check_id": "P2_OKF_BUNDLE",
+      "layer": "Project 2 Knowledge Catalog",
+      "status": "PASS",
+      "detail": "13 entries and 24 links validated with 0 structural errors."
+    },
+    {
+      "check_id": "P3_TIMETRAVEL_COALESCE",
+      "layer": "Project 3 Lakehouse",
+      "status": "PASS",
+      "detail": "FULL OUTER JOIN deltas guarded by COALESCE(..., 0)."
+    },
+    {
+      "check_id": "P4_P5_NETWORK_AUTH_PARITY",
+      "layer": "Projects 4 & 5",
+      "status": "PASS",
+      "detail": "Private PSA (P4) matches ipType=private + Direct VPC Egress + --no-allow-unauthenticated + contentUser (P5)."
+    },
+    {
+      "check_id": "P5_WRITE_ISOLATION",
+      "layer": "Project 5 MCP Toolbox",
+      "status": "PASS",
+      "detail": "Verified 12 MCP tools; only 'alloydb_trigger_vip_reroute' binds alloydb-action-source."
+    },
+    {
+      "check_id": "IAM_CONDITION_NONE",
+      "layer": "Cross-Project IAM",
+      "status": "PASS",
+      "detail": "All 21 shell scripts comply with --condition=None."
+    }
+  ]
+}

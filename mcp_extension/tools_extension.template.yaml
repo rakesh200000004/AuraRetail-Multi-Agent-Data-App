@@ -1,0 +1,112 @@
+# =============================================================================
+# MCP Toolbox Extension (v1.19+ Multi-Document Config)
+# SkillVille Original Extension: FinOps Margin & Disruption Explainability Tools
+# Strictly read-only (`readOnlyHint: true`) to augment Project 5 without adding
+# any new unguarded write capabilities.
+# =============================================================================
+
+kind: source
+name: bigquery-extension-source
+type: bigquery
+project: "{{PROJECT_ID}}"
+location: "{{BQ_LOCATION}}"
+---
+kind: source
+name: alloydb-extension-readonly-source
+type: alloydb-postgres
+project: "{{PROJECT_ID}}"
+region: "{{REGION}}"
+cluster: "{{ALLOYDB_CLUSTER_ID}}"
+instance: "{{ALLOYDB_INSTANCE_ID}}"
+database: "{{ALLOYDB_DATABASE}}"
+user: "{{ALLOYDB_USER}}"
+password: "${ALLOYDB_PASSWORD}"
+ipType: "{{ALLOYDB_IP_TYPE}}"
+readOnly: true
+---
+kind: source
+name: knowledge-catalog-extension-source
+type: dataplex
+project: "{{PROJECT_ID}}"
+---
+kind: tool
+name: bq_get_disruption_adjusted_evr
+type: bigquery-sql
+source: bigquery-extension-source
+description: >
+  Returns VIP orders ranked by Margin-Adjusted Expected Value at Risk (EVaR)
+  from the FinOps + Disruption Enrichment view, verifying positive net benefit
+  over reroute surcharge before rescue recommendations.
+annotations:
+  readOnlyHint: true
+  idempotentHint: true
+parameters:
+  - name: region
+    type: string
+    description: Region filter ('Europe', 'APAC', 'North America', 'LATAM', or 'ALL').
+statement: |
+  SELECT
+    region,
+    product_category,
+    finops_guard_tier,
+    COUNT(*) AS order_count,
+    ROUND(SUM(gross_margin_usd), 2) AS total_gross_margin_usd,
+    ROUND(SUM(net_rescue_benefit_usd), 2) AS total_net_rescue_benefit_usd,
+    ROUND(AVG(hub_disruption_score), 3) AS avg_hub_disruption_score
+  FROM `{{PROJECT_ID}}.{{BQ_DATASET}}.v_vip_margin_disruption_evar`
+  WHERE @region = 'ALL' OR region = @region
+  GROUP BY region, product_category, finops_guard_tier
+  ORDER BY total_net_rescue_benefit_usd DESC
+  LIMIT 25;
+---
+kind: tool
+name: alloydb_check_fallback_hub_safety
+type: postgres-sql
+source: alloydb-extension-readonly-source
+description: >
+  Inspects a live checkout cart in AlloyDB alongside inventory risk and fallback
+  routing before any operator approves alloydb_trigger_vip_reroute.
+annotations:
+  readOnlyHint: true
+  idempotentHint: true
+parameters:
+  - name: cart_id
+    type: string
+    description: Target cart ID (e.g., 'CART-2026-0001').
+statement: |
+  SELECT
+    cart_id,
+    customer_id,
+    cust_tier_cd,
+    region,
+    product_category,
+    ROUND(cart_total_usd::NUMERIC, 2) AS cart_total_usd,
+    assigned_warehouse_id,
+    fallback_warehouse_id,
+    assigned_carrier_id,
+    fallback_carrier_id,
+    stockout_risk_flag,
+    penalty_tier,
+    cart_status,
+    recommended_action
+  FROM public.v_live_vip_checkout_guard
+  WHERE cart_id = $1;
+---
+kind: tool
+name: kc_verify_drift_guardrails
+type: dataplex-lookup-context
+source: knowledge-catalog-extension-source
+annotations:
+  readOnlyHint: true
+  idempotentHint: true
+description: >
+  Retrieves authoritative Knowledge Catalog guardrails (FIN-POL-2026-04,
+  cust_tier_cd ordering, rev_adj_flg filter) to ground explainability reports.
+---
+kind: toolset
+name: finops_disruption_guard_toolset
+tools:
+  - bq_get_disruption_adjusted_evr
+  - alloydb_check_fallback_hub_safety
+  - kc_verify_drift_guardrails
+

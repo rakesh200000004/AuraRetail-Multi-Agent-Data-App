@@ -1,0 +1,36 @@
+{
+  "phase": "Phase 6 — Final Project 4 SQL 01-06 & Active Cloud Run 00003-mpf Verification",
+  "project_id": "gdp-event-nbamwt",
+  "project4_alloydb_sql_verification": {
+    "cluster_id": "auraretail-pg18-cluster",
+    "private_ip": "[private IP redacted]",
+    "public_ip_enabled": false,
+    "executed_via": "AlloyDB Studio (postgres / POSTGRES_18)",
+    "sql01_storefront": "6 customers, 6 active carts (CHECKOUT_OPEN)",
+    "sql02_bigquery_fdw": "6.4 s; bigquery_server, ft_vip_fulfillment_risk, ft_partner_shipments_iceberg verified (5 VIP carts & 9 Iceberg lanes)",
+    "sql03_alloydb_sync": "alloydb_sync 11.4 ms; e5697fc1 COMPLETED (6060/6060 vip_reroute_queue); ff83ffdd COMPLETED (48/48 warehouse_inventory_mirror); ALTER/UPDATE withheld",
+    "sql04_direct_iceberg_columnar": "carrier_sla_metrics_iceberg (16 rows), historical_vip_fulfillment_log_iceberg (5000 rows), g_columnar_relations both Usable, EXPLAIN (ANALYZE, COSTS OFF) Custom Scan (columnar scan) 3.593 ms returning 3831 rows",
+    "sql05_checkout_guard": "1.2 s; v_live_vip_checkout_guard & trigger_vip_priority_reroute created; all 6 carts remain CHECKOUT_OPEN; CART-2026-0001 CALL withheld",
+    "sql06_verify_end_to_end": "2.0 s; 6/6 rows verified (bq_fdw 1505.67ms, sync_mirror 0.48ms, sync_queue 1.73ms, iceberg_columnar Usable 6.73ms, unified_checkout_guard 408.34ms, interventions 0.62ms / 0 rows / Revenue protected: $0.00)"
+  },
+  "project5_cloud_run_active_revision": {
+    "service": "auraretail-command-center",
+    "region": "us-central1",
+    "active_revision": "auraretail-command-center-00003-mpf",
+    "traffic_percent": 100,
+    "historical_baseline_revision_preserved": "auraretail-command-center-00002-swj",
+    "service_url": "https://auraretail-command-center-mj2bagxleq-uc.a.run.app",
+    "authentication": "Require IAM (--no-allow-unauthenticated)",
+    "vpc_egress": "private-ranges-only (network=default, subnetwork=default)",
+    "http_probes": {
+      "unauthenticated_root": 403,
+      "unauthenticated_health": 403,
+      "authenticated_health": 200,
+      "authenticated_host_config": 200,
+      "authenticated_root": 200
+    },
+    "revision_00003_mpf_error_logs": 0,
+    "mcp_toolbox_startup": "4 sources, 12 tools, 5 toolset groups listening on 127.0.0.1:5000",
+    "ui_polish_verified_via": "Streamlit AppTest (0 exceptions) + Headless Chromium CDP (1440x900, 768x1024, 390x844 with dark mode emulated, 0 console errors)"
+  }
+}
