@@ -1,31 +1,21 @@
-# Scoring & Decision Methodology
+# Scoring Methodology
 
-## 1. Net Rescue Benefit
+## Financial calculation
+`net_rescue_benefit_usd = gross_margin_usd - reroute_execution_cost_usd`
 
-For a checkout cart with total value T, region r, and product category k:
+A Tier 1 Enterprise VIP cart is eligible for an approval recommendation only when net rescue benefit is at least **$25.00**.
 
-- Gross margin = T × regional/category gross-margin rate
-- Reroute cost = hub-switch cost + carrier-upgrade cost
-- Net rescue benefit = gross margin − reroute cost
+## Disruption score
+`composite_disruption_score = 0.55 * weather_severity + 0.45 * customs_congestion`
 
-## 2. Composite Hub Disruption Score
+A proposed fallback hub is blocked when its composite score is **0.60 or higher**.
 
-For each fulfillment hub at time t:
+## Decision precedence
+1. `ALREADY_RESCUED`: cart is no longer in `CHECKOUT_OPEN`.
+2. `PROCEED_NORMAL`: carrier is compliant and assigned-hub disruption score is below 0.45.
+3. `BLOCK_FALLBACK_DISRUPTED`: fallback-hub disruption score is at least 0.60.
+4. `ESCALATE_LOW_MARGIN`: cart is not Tier 1 or net rescue benefit is below $25.00.
+5. `APPROVE_REROUTE`: remaining eligible cases; this is a recommendation only.
 
-`D = 0.55 × weather_severity + 0.45 × customs_congestion`
-
-- `NORMAL`: D < 0.35
-- `MODERATE_WATCH`: 0.35 ≤ D < 0.60
-- `CRITICAL_DISRUPTION`: D ≥ 0.60
-
-## 3. Decision Guard Precedence
-
-Evaluate in this exact order:
-
-1. If `cart_status != 'CHECKOUT_OPEN'` → **`ALREADY_RESCUED`**
-2. Else if the carrier is compliant (`penalty_tier != 'TIER_1_BREACH_WATCH'`) and assigned-hub D < 0.45 → **`PROCEED_NORMAL`**
-3. Else if fallback-hub D ≥ 0.60 → **`BLOCK_FALLBACK_DISRUPTED`**
-4. Else if `cust_tier_cd != 1` or net rescue benefit < $25.00 → **`ESCALATE_LOW_MARGIN`**
-5. Else → **`APPROVE_REROUTE`**
-
-`APPROVE_REROUTE` is an eligibility recommendation only. Any operational action requires a separate human-controlled approval process.
+## Guardrail
+This method produces advisory decisions. It must not execute cart mutations or invoke operational reroute procedures.
