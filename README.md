@@ -166,11 +166,13 @@ python -m pip install -r requirements.txt
 python data/generate_extension_datasets.py --output-dir data --seed 2026
 ```
 
-### Run the extension demonstration
+### Run the full extension demonstration
 
 ```bash
 python scripts/run_extension_demo.py
 ```
+
+> **Workspace prerequisite:** This full integration runner requires the sibling Project 1–5 directories and expected source files in the parent workspace layout. They are not included in this repository, so the command cannot complete from a standalone clone. It also regenerates tracked decision reports, drift evidence, and the sample output under `evidence/` and `examples/`; review `git status --short` before and after running it.
 
 ### Run automated tests
 
