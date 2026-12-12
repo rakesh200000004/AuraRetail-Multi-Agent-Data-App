@@ -7,7 +7,9 @@
 
 > **In brief:** AuraRetail connects retail analytics, semantic governance, a BigLake Apache Iceberg lakehouse, AlloyDB for PostgreSQL 18, and a Google ADK + MCP Toolbox application. This extension adds a deterministic decision-support layer that evaluates the economics of a proposed checkout rescue, checks the proposed fallback hub for disruption, and audits integration contracts across the five-project workspace. In the supplied seeded 40-cart evidence, 10 proposals met the approval rules with **+$5,894.18** in aggregate net rescue benefit, while **16** proposed reroutes were blocked because their fallback hubs were disrupted. These are synthetic benchmark results—not live customer or carrier outcomes.
 
-<!-- MEDIUM EDITORIAL INSERTION: Upload the supplied AuraRetail dashboard screenshot here, directly after this introduction. Suggested image alt text: "AuraRetail dashboard showing VIP checkout risk metrics, regional exposure chart, order table, unified Google Cloud stack and AI operations copilot." Suggested caption: "The AuraRetail application brings VIP checkout risk, regional exposure, supply-chain bottlenecks and AI-assisted investigation into one workspace. This screenshot illustrates the application interface; it is not the 40-cart benchmark evidence." -->
+![AuraRetail dashboard showing VIP checkout risk metrics, regional exposure chart, order table, unified Google Cloud stack and AI operations copilot](images/auraretail-dashboard.png)
+
+*Figure 1. The AuraRetail application brings VIP checkout risk, regional exposure, supply-chain bottlenecks and AI-assisted investigation into one workspace. This screenshot illustrates the application interface; it is not the 40-cart benchmark evidence.*
 
 ---
 
